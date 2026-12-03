@@ -4,63 +4,47 @@
   Salta al contingut principal
 </a>
 
-<main id="contingut-principal" tabindex="-1">
-
+<header>
   <h1>FitTrack</h1>
 
-  <!-- Contenidor principal de les dues columnes -->
-  <div class="layout">
+  <!-- Menú de navegació principal -->
+  <nav class="menu-principal" aria-label="Navegació principal">
 
-    <!-- Columna dels filtres -->
-    <div class="columna-filtres">
-      <app-filtre-entrenaments
-        (filtreAplicat)="aplicarFiltre($event)">
-      </app-filtre-entrenaments>
-    </div>
+    <a routerLink="/entrenaments" routerLinkActive="actiu"
+      ariaCurrentWhenActive="page">
+      Entrenaments
+    </a>
 
-    <!-- Columna del detall i la llista -->
-    <div class="columna-resultats">
+    <a routerLink="/estadistiques" routerLinkActive="actiu"
+      ariaCurrentWhenActive="page">
+      Estadístiques
+    </a>
 
-      <!-- Mostrem un missatge mentre es carreguen les dades -->
-      @if (estatServei().estat === 'carregant') {
-        <p role="status">Carregant entrenaments...</p>
-      }
+    <a routerLink="/gestio" routerLinkActive="actiu"
+      ariaCurrentWhenActive="page">
+      Gestió
+    </a>
 
-      <!-- Mostrem la llista només quan les dades s'han carregat -->
-      @if (estatServei().estat === 'exit') {
-        <app-llista-entrenaments
-          [entrenaments]="entrenaments()"
-          (entrenamentSeleccionat)="seleccionarEntrenament($event)">
-        </app-llista-entrenaments>
-      }
-      @if (estatServei().estat === 'error') {
-      <div role="alert">
-        <p>{{ estatServei().error }}</p>
-        <button type="button" (click)="reintentarCarrega()">
-          Tornar a intentar
-        </button>
-      </div>
-    }
+    <a routerLink="/login" routerLinkActive="actiu"
+      ariaCurrentWhenActive="page">
+      Iniciar sessió
+    </a>
 
-      @if (entrenamentSeleccionat) {
-        <!-- Mostrem els detalls de l'entrenament seleccionat -->
-        <section class="detall-entrenament">
-          <h2>Detall de l'entrenament</h2>
+  </nav>
+</header>
 
-          <h3>{{ entrenamentSeleccionat.nom }}</h3>
 
-          <p>{{ entrenamentSeleccionat.descripcio }}</p>
+<!-- Fil d'Ariadna de la pàgina actual -->
+<nav class="breadcrumb" aria-label="Fil d'Ariadna">
+  <a routerLink="/">Inici</a>
+  <span aria-hidden="true"> › </span>
+  <span aria-current="page">{{ breadcrumb() }}</span>
+</nav>
 
-          <p>Categoria: {{ entrenamentSeleccionat.categoria }}</p>
 
-          <p>Durada: {{ entrenamentSeleccionat.durada }} minuts</p>
+<main id="contingut-principal" tabindex="-1">
 
-          <p>Data: {{ entrenamentSeleccionat.data | date:'dd/MM/yyyy' }}</p>
-        </section>
-      }
-
-    </div>
-
-  </div>
+  <!-- Mostrem la pàgina corresponent a la ruta -->
+  <router-outlet></router-outlet>
 
 </main>

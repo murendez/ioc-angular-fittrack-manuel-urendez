@@ -1,0 +1,56 @@
+
+<h2>Entrenaments</h2>
+
+<!-- Contenidor de les dues columnes -->
+<div class="layout">
+
+  <!-- Columna dels filtres -->
+  <div class="columna-filtres">
+    <app-filtre-entrenaments
+      (filtreAplicat)="aplicarFiltre($event)">
+    </app-filtre-entrenaments>
+  </div>
+
+  <!-- Columna dels resultats -->
+  <div class="columna-resultats">
+
+    @if (estatServei().estat === 'carregant') {
+      <p role="status">Carregant entrenaments...</p>
+    }
+
+    @if (estatServei().estat === 'exit') {
+      <app-llista-entrenaments
+        [entrenaments]="entrenaments()"
+        (entrenamentSeleccionat)="seleccionarEntrenament($event)">
+      </app-llista-entrenaments>
+    }
+
+    @if (estatServei().estat === 'error') {
+      <div role="alert">
+        <p>{{ estatServei().error }}</p>
+        <button type="button" (click)="reintentarCarrega()">
+          Reintentar
+        </button>
+      </div>
+    }
+
+    <!-- Detall de l'entrenament seleccionat -->
+    @if (entrenamentSeleccionat) {
+      <section class="detall-entrenament">
+        <h2>Detall de l'entrenament</h2>
+
+        <h3>{{ entrenamentSeleccionat.nom }}</h3>
+
+        <p>{{ entrenamentSeleccionat.descripcio }}</p>
+
+        <p>Categoria: {{ entrenamentSeleccionat.categoria }}</p>
+
+        <p>Durada: {{ entrenamentSeleccionat.durada }} minuts</p>
+
+        <p>Data: {{ entrenamentSeleccionat.data | date:'dd/MM/yyyy' }}</p>
+      </section>
+    }
+
+  </div>
+
+</div>

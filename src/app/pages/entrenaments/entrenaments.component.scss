@@ -1,0 +1,50 @@
+
+h2 {
+  color: #2563eb;
+  text-align: center;
+}
+
+/* Estil del detall de l'entrenament */
+.detall-entrenament {
+  background-color: #eef4ff;
+  border: 1px solid #b8cbea;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+
+  h2 {
+    color: #2455a4;
+    margin-top: 0;
+  }
+
+  h3 {
+    margin-bottom: 10px;
+  }
+
+  p {
+    margin: 8px 0;
+  }
+}
+
+/* Distribució en dues columnes */
+.layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 20px;
+  max-width: 950px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+.columna-filtres,
+.columna-resultats {
+  min-width: 0;
+}
+
+/* En pantalles petites mostrem una sola columna */
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 0 10px;
+  }
+}
