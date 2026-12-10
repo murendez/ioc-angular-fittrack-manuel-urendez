@@ -153,3 +153,49 @@ https://github.com/murendez/ioc-angular-fittrack-manuel-urendez
 Branca de l'EAC2: ra2-components
 
 Branca de l'EAC3: ra3-serveis
+
+
+## Arquitectura del projecte
+
+L'aplicació està organitzada en diferents carpetes per separar
+els components, les pàgines, els serveis i els models de dades.
+
+- `components/`: components reutilitzables de l'aplicació.
+- `pages/`: pàgines associades a les diferents rutes.
+- `services/`: serveis HTTP i d'autenticació.
+- `models/`: interfícies i models de dades.
+- `adapters/`: adaptació i normalització de les dades de l'API.
+- `guards/`: protecció de les rutes.
+- `environments/`: configuració de l'entorn.
+
+La secció d'estadístiques disposa d'un fitxer de rutes propi
+i es carrega mitjançant lazy loading amb loadChildren.
+
+També hem configurat l'estratègia PreloadAllModules per
+carregar les rutes lazy en segon pla.
+
+
+src/
+├── app/
+│   ├── adapters/
+│   ├── components/
+│   │   ├── etiqueta-categoria/
+│   │   ├── filtre-entrenaments/
+│   │   ├── llista-entrenaments/
+│   │   └── targeta-entrenament/
+│   ├── guards/
+│   ├── models/
+│   ├── pages/
+│   │   ├── detall-entrenament/
+│   │   ├── entrenaments/
+│   │   ├── estadistiques/
+│   │   │   └── estadistiques.routes.ts
+│   │   ├── gestio/
+│   │   └── login/
+│   ├── services/
+│   ├── app.component.ts
+│   ├── app.config.ts
+│   └── app.routes.ts
+└── environments/
+
+

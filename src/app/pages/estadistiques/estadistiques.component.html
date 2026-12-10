@@ -1,1 +1,38 @@
-<p>estadistiques works!</p>
+
+<h2>Estadístiques d'entrenament</h2>
+
+@if (estatServei().estat === 'carregant') {
+  <p role="status">Carregant estadístiques...</p>
+}
+
+@else if (estatServei().estat === 'error') {
+  <p role="alert">{{ estatServei().error }}</p>
+}
+
+@else if (estatServei().estat === 'exit') {
+
+  <section class="estadistiques">
+
+    <article class="targeta">
+      <h3>Total d'entrenaments</h3>
+      <p>{{ totalEntrenaments() }}</p>
+    </article>
+
+    <article class="targeta">
+      <h3>Minuts totals</h3>
+      <p>{{ minutsTotals() }}</p>
+    </article>
+
+    <article class="targeta">
+      <h3>Durada mitjana</h3>
+      <p>{{ duradaMitjana() }} min</p>
+    </article>
+
+    <article class="targeta">
+      <h3>Entrenaments destacats</h3>
+      <p>{{ totalDestacats() }}</p>
+    </article>
+
+  </section>
+
+}

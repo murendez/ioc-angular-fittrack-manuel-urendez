@@ -1,0 +1,40 @@
+
+h2 {
+  color: #2563eb;
+  text-align: center;
+}
+
+/* Distribució de les estadístiques */
+.estadistiques {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+.targeta {
+  background-color: #eef4ff;
+  border: 1px solid #b8cbea;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.targeta h3 {
+  color: #2455a4;
+}
+
+.targeta p {
+  font-size: 32px;
+  font-weight: bold;
+  color: #2455a4;
+}
+
+/* Adaptació a pantalles petites */
+@media (max-width: 768px) {
+  .estadistiques {
+    grid-template-columns: 1fr;
+  }
+}

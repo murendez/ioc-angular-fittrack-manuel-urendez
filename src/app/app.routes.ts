@@ -36,12 +36,11 @@ export const routes: Routes = [
     data: { breadcrumb: 'Gestió' }
   },
 
-  // Càrrega diferida de les estadístiques
+  // Càrrega diferida de les rutes d'estadístiques
   {
     path: 'estadistiques',
-    loadComponent: () => import('./pages/estadistiques/estadistiques.component')
-      .then(m => m.Estadistiques),
-    data: { breadcrumb: 'Estadístiques' }
+    loadChildren: () => import('./pages/estadistiques/estadistiques.routes')
+      .then(m => m.ESTADISTIQUES_ROUTES)
   },
 
   // Ruta comodí
