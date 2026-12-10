@@ -98,6 +98,17 @@
       "ubicacio": "Exterior",
       "durada": 75,
       "popular": false
+    },
+    {
+      "id": "aZ6dI85XC1Q",
+      "nom": "Carrera St Miquel",
+      "descripcio": "Pujada a Sant Miquel",
+      "categoria": "Running",
+      "data": "2026-12-10",
+      "ubicacio": "Girona",
+      "durada": 80,
+      "popular": true
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
