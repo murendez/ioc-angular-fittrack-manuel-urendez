@@ -1,1 +1,74 @@
-<p>detall-entrenament works!</p>
+
+<h2>Detall de l'entrenament</h2>
+
+<!-- Estat de càrrega -->
+@if (carregant()) {
+  <p role="status">Carregant entrenament...</p>
+}
+
+<!-- Missatge d'error -->
+@else if (error()) {
+  <p role="alert">{{ error() }}</p>
+}
+
+@else if (entrenament(); as dades) {
+
+  <section class="detall-entrenament">
+
+    <h3>{{ dades.nom }}</h3>
+
+    <!-- Botons de les pestanyes -->
+    <div class="pestanyes">
+
+      <button type="button"
+        [class.activa]="pestanya() === 'detall'"
+        [attr.aria-pressed]="pestanya() === 'detall'"
+        (click)="canviarPestanya('detall')">
+        Informació
+      </button>
+
+      <button type="button"
+        [class.activa]="pestanya() === 'ubicacio'"
+        [attr.aria-pressed]="pestanya() === 'ubicacio'"
+        (click)="canviarPestanya('ubicacio')">
+        Ubicació
+      </button>
+
+      <button type="button"
+        [class.activa]="pestanya() === 'dades'"
+        [attr.aria-pressed]="pestanya() === 'dades'"
+        (click)="canviarPestanya('dades')">
+        Dades
+      </button>
+
+    </div>
+
+    <!-- Contingut de la pestanya seleccionada -->
+    <div class="contingut-pestanya">
+
+      @if (pestanya() === 'detall') {
+        <h4>Informació general</h4>
+        <p>{{ dades.descripcio }}</p>
+        <p><strong>Categoria:</strong> {{ dades.categoria }}</p>
+
+        @if (dades.destacat) {
+          <p><strong>Entrenament destacat</strong></p>
+        }
+      }
+
+      @else if (pestanya() === 'ubicacio') {
+        <h4>Ubicació de l'entrenament</h4>
+        <p>{{ dades.ubicacio }}</p>
+      }
+
+      @else if (pestanya() === 'dades') {
+        <h4>Dades de l'entrenament</h4>
+        <p><strong>Durada:</strong> {{ dades.durada }} minuts</p>
+        <p><strong>Data:</strong> {{ dades.data | date:'dd/MM/yyyy' }}</p>
+      }
+
+    </div>
+
+  </section>
+
+}

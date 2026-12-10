@@ -3,6 +3,8 @@ import { Component, Output, EventEmitter, inject } from '@angular/core';
 import {ReactiveFormsModule,FormGroup,FormControl,Validators,AbstractControl,AsyncValidatorFn} from '@angular/forms';
 import { timer, switchMap, map, catchError, of } from 'rxjs';
 import { EntrenamentService } from '../../services/entrenament.service';
+import { ActivatedRoute } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 // Dades que guardarem de cada cerca
 interface CercaGuardada {
@@ -20,6 +22,7 @@ export class FiltreEntrenaments {
 
   // Servei per consultar els entrenaments
   private readonly entrenamentService = inject(EntrenamentService);
+  private readonly route = inject(ActivatedRoute);
 
   // Historial de les últimes cerques
   historial: CercaGuardada[] = [];
@@ -61,15 +64,31 @@ export class FiltreEntrenaments {
     };
   }
 
+  
   constructor() {
     // Recuperem les cerques anteriors
     this.carregarHistorial();
 
     // Tornem a validar el text quan canviem la categoria
-    this.formulari.controls.categoria.valueChanges.subscribe(() => {
+    this.formulari.controls.categoria.valueChanges.pipe(
+      takeUntilDestroyed()
+    ).subscribe(() => {
+      this.formulari.controls.text.updateValueAndValidity();
+    });
+
+    // Recuperem els filtres de la URL
+    this.route.queryParamMap.pipe(
+      takeUntilDestroyed()
+    ).subscribe(params => {
+      this.formulari.patchValue({
+        text: params.get('text') ?? '',
+        categoria: params.get('categoria') ?? ''
+      }, { emitEvent: false });
+
       this.formulari.controls.text.updateValueAndValidity();
     });
   }
+
 
   // Preparem l'esdeveniment per enviar els filtres al component pare
   @Output() filtreAplicat = new EventEmitter<{

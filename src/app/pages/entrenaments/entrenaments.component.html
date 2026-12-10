@@ -33,24 +33,7 @@
         </button>
       </div>
     }
-
-    <!-- Detall de l'entrenament seleccionat -->
-    @if (entrenamentSeleccionat) {
-      <section class="detall-entrenament">
-        <h2>Detall de l'entrenament</h2>
-
-        <h3>{{ entrenamentSeleccionat.nom }}</h3>
-
-        <p>{{ entrenamentSeleccionat.descripcio }}</p>
-
-        <p>Categoria: {{ entrenamentSeleccionat.categoria }}</p>
-
-        <p>Durada: {{ entrenamentSeleccionat.durada }} minuts</p>
-
-        <p>Data: {{ entrenamentSeleccionat.data | date:'dd/MM/yyyy' }}</p>
-      </section>
-    }
-
+    
   </div>
 
 </div>

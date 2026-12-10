@@ -92,6 +92,13 @@ export class EntrenamentService {
     this.peticions$.next();
   }
 
+  // Obtenim un entrenament a partir del seu identificador
+  obtenirEntrenamentPerId(id: string): Observable<Entrenament> {
+    return this.http.get<EntrenamentApi>(`${this.url}/${id}`).pipe(
+      map(dades => adaptarEntrenament(dades))
+    );
+  }
+
   // Enviem un entrenament nou al servidor
   crearEntrenament(entrenament: Entrenament): Observable<Entrenament> {
     const dadesApi = prepararEntrenamentApi(entrenament);

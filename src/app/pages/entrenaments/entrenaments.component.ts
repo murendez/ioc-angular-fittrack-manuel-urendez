@@ -1,46 +1,67 @@
 
-import { Component, inject, signal, effect } from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { LlistaEntrenaments } from '../../components/llista-entrenaments/llista-entrenaments.component';
 import { FiltreEntrenaments } from '../../components/filtre-entrenaments/filtre-entrenaments.component';
 import { Entrenament } from '../../models/entrenament.model';
-import { DatePipe } from '@angular/common';
 import { EntrenamentService, normalitzarText } from '../../services/entrenament.service';
+import { Router, ActivatedRoute } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { provideRouter } from '@angular/router';
 
 @Component({
   selector: 'app-entrenaments',
-  imports: [LlistaEntrenaments, FiltreEntrenaments, DatePipe],
+  imports: [LlistaEntrenaments, FiltreEntrenaments],
   templateUrl: './entrenaments.component.html',
   styleUrl: './entrenaments.component.scss'
 })
 export class Entrenaments {
 
   private readonly entrenamentService = inject(EntrenamentService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   // Consultem l'estat del servei
   readonly estatServei = this.entrenamentService.estat;
 
-  private totsElsEntrenaments: Entrenament[] = [];
+  // Guardem els filtres actuals
+  filtres = signal({
+    text: '',
+    categoria: ''
+  });
 
-  entrenaments = signal<Entrenament[]>([]);
+  // Filtrem els entrenaments segons els criteris de cerca
+  entrenaments = computed(() => {
+    const filtres = this.filtres();
 
-  entrenamentSeleccionat: Entrenament | null = null;
+    return this.estatServei().elements.filter(entrenament => {
 
-  // Actualitzem la llista quan rebem les dades
-  private readonly sincronitzarEntrenaments = effect(() => {
-    const estat = this.estatServei();
+      const coincideixText = normalitzarText(entrenament.nom)
+        .includes(normalitzarText(filtres.text));
 
-    if (estat.estat === 'exit') {
-      this.totsElsEntrenaments = estat.elements;
-      this.entrenaments.set(estat.elements);
-    }
+      const coincideixCategoria =
+        filtres.categoria === '' ||
+        entrenament.categoria === filtres.categoria;
+
+      return coincideixText && coincideixCategoria;
+    });
   });
 
   constructor() {
-    this.entrenamentService.obtenirEntrenaments().subscribe({
-      next: (dades) => {
-        this.totsElsEntrenaments = dades;
-        this.entrenaments.set(dades);
-      },
+
+    // Recuperem els filtres de la URL
+    this.route.queryParamMap.pipe(
+      takeUntilDestroyed()
+    ).subscribe(params => {
+      this.filtres.set({
+        text: params.get('text') ?? '',
+        categoria: params.get('categoria') ?? ''
+      });
+    });
+
+    // Carreguem els entrenaments de l'API
+    this.entrenamentService.obtenirEntrenaments().pipe(
+      takeUntilDestroyed()
+    ).subscribe({
       error: (error) => {
         console.error('Error carregant entrenaments:', error);
       }
@@ -52,27 +73,21 @@ export class Entrenaments {
     this.entrenamentService.reintentar();
   }
 
-  // Apliquem els filtres de cerca i categoria
-  aplicarFiltre(filtres: { text: string; categoria: string }) {
-
-    this.entrenamentSeleccionat = null;
-
-    this.entrenaments.set(this.totsElsEntrenaments.filter(entrenament => {
-
-      const coincideixText = normalitzarText(entrenament.nom)
-        .includes(normalitzarText(filtres.text));
-
-      const coincideixCategoria =
-        filtres.categoria === '' ||
-        entrenament.categoria === filtres.categoria;
-
-      return coincideixText && coincideixCategoria;
-    }));
+  // Actualitzem els filtres a la URL
+  aplicarFiltre(filtres: { text: string; categoria: string }): void {
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        text: filtres.text.trim() || null,
+        categoria: filtres.categoria || null
+      },
+      queryParamsHandling: 'merge'
+    });
   }
 
-  // Guardem l'entrenament seleccionat
-  seleccionarEntrenament(entrenament: Entrenament) {
-    this.entrenamentSeleccionat = entrenament;
+  // Naveguem al detall de l'entrenament
+  seleccionarEntrenament(entrenament: Entrenament): void {
+    this.router.navigate(['/entrenaments', entrenament.id]);
   }
 
 }
