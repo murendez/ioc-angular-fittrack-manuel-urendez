@@ -1,1 +1,64 @@
-<p>gestio works!</p>
+
+<h2>Gestió d'entrenaments</h2>
+
+<section class="gestio">
+
+  <button type="button" class="tancar-sessio"
+    (click)="tancarSessio()">
+    Tancar sessió
+  </button>
+
+  <h3>Crear entrenament</h3>
+
+  <!-- Formulari d'alta d'entrenaments -->
+  <form [formGroup]="formulari" (ngSubmit)="crearEntrenament()">
+
+    <label for="nom">Nom de l'entrenament:</label>
+    <input id="nom" type="text" formControlName="nom">
+
+    <label for="descripcio">Descripció:</label>
+    <textarea id="descripcio" formControlName="descripcio"
+      rows="3"></textarea>
+
+    <label for="categoria">Categoria:</label>
+    <select id="categoria" formControlName="categoria">
+      <option value="">Selecciona una categoria</option>
+      <option value="Running">Running</option>
+      <option value="Força">Força</option>
+      <option value="Ciclisme">Ciclisme</option>
+      <option value="Cardio">Cardio</option>
+      <option value="Mobilitat">Mobilitat</option>
+    </select>
+
+    <label for="durada">Durada (minuts):</label>
+    <input id="durada" type="number" min="1"
+      formControlName="durada">
+
+    <label for="data">Data:</label>
+    <input id="data" type="date" formControlName="data">
+
+    <label for="ubicacio">Ubicació:</label>
+    <input id="ubicacio" type="text" formControlName="ubicacio">
+
+    <label class="destacat">
+      <input type="checkbox" formControlName="destacat">
+      Entrenament destacat
+    </label>
+
+    <!-- Missatges del resultat de la petició -->
+    @if (missatge()) {
+      <p class="exit" role="status">{{ missatge() }}</p>
+    }
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit"
+      [disabled]="formulari.invalid || desant()">
+      {{ desant() ? 'Desant...' : 'Crear entrenament' }}
+    </button>
+
+  </form>
+
+</section>

@@ -4,6 +4,7 @@ import { Entrenaments } from './pages/entrenaments/entrenaments.component';
 import { DetallEntrenament } from './pages/detall-entrenament/detall-entrenament.component';
 import { Login } from './pages/login/login.component';
 import { Gestio } from './pages/gestio/gestio.component';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
 
@@ -31,6 +32,7 @@ export const routes: Routes = [
   {
     path: 'gestio',
     component: Gestio,
+    canActivate: [authGuard],
     data: { breadcrumb: 'Gestió' }
   },
 

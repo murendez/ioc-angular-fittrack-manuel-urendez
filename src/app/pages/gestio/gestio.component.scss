@@ -1,0 +1,92 @@
+
+h2 {
+  color: #2563eb;
+  text-align: center;
+}
+
+/* Contenidor de gestió */
+.gestio {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 25px;
+  background-color: #eef4ff;
+  border: 1px solid #b8cbea;
+  border-radius: 10px;
+}
+
+h3 {
+  color: #2455a4;
+}
+
+/* Distribució del formulari */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-weight: bold;
+}
+
+input,
+select,
+textarea {
+  padding: 10px;
+  border: 1px solid #b8cbea;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+.destacat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+button {
+  background-color: #2455a4;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tancar-sessio {
+  background-color: #64748b;
+}
+
+/* Missatges d'èxit i error */
+.exit {
+  color: #15803d;
+  font-weight: bold;
+}
+
+.error {
+  color: #b91c1c;
+  font-weight: bold;
+}
+
+/* Focus visible */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .gestio {
+    margin: 15px;
+    padding: 15px;
+  }
+}

@@ -1,0 +1,60 @@
+
+h2 {
+  color: #2563eb;
+  text-align: center;
+}
+
+/* Contenidor del formulari */
+.login {
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 25px;
+  background-color: #eef4ff;
+  border: 1px solid #b8cbea;
+  border-radius: 10px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-weight: bold;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #b8cbea;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+button {
+  background-color: #2455a4;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Missatge de credencials incorrectes */
+.error {
+  color: #b91c1c;
+  font-weight: bold;
+}
+
+/* Focus visible */
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}

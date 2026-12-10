@@ -1,3 +1,4 @@
+
 // Definim les dades que ha de tenir cada entrenament
 export interface Entrenament {
   id: string;
