@@ -199,3 +199,31 @@ src/
 └── environments/
 
 
+## Optimització de l'aplicació
+
+Hem aplicat diferents tècniques per millorar el rendiment de FitTrack:
+
+- ChangeDetectionStrategy.OnPush als components de la llista,
+  les targetes i les etiquetes de categoria.
+- Virtualització de la llista d'entrenaments amb Angular CDK,
+  per renderitzar només els elements visibles i els del marge addicional.
+- Ús de @defer (on idle) a la secció d'estadístiques.
+- Lazy loading amb loadChildren.
+- Preloading amb PreloadAllModules.
+
+## Resultats del build final
+
+- Mida inicial: 398,17 kB.
+- Transferència estimada: 104,58 kB.
+- Chunk lazy d'estadístiques: 2,71 kB.
+
+## Proves
+
+Per executar els tests:
+
+npm test -- --watch=false
+
+Resultat final: 16 tests superats de 16.
+
+
+

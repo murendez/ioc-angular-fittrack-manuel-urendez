@@ -11,28 +11,37 @@
 
 @else if (estatServei().estat === 'exit') {
 
-  <section class="estadistiques">
+  <!-- Diferim la visualització de les estadístiques -->
+  @defer (on idle) {
 
-    <article class="targeta">
-      <h3>Total d'entrenaments</h3>
-      <p>{{ totalEntrenaments() }}</p>
-    </article>
+    <section class="estadistiques">
 
-    <article class="targeta">
-      <h3>Minuts totals</h3>
-      <p>{{ minutsTotals() }}</p>
-    </article>
+      <article class="targeta">
+        <h3>Total d'entrenaments</h3>
+        <p>{{ totalEntrenaments() }}</p>
+      </article>
 
-    <article class="targeta">
-      <h3>Durada mitjana</h3>
-      <p>{{ duradaMitjana() }} min</p>
-    </article>
+      <article class="targeta">
+        <h3>Minuts totals</h3>
+        <p>{{ minutsTotals() }}</p>
+      </article>
 
-    <article class="targeta">
-      <h3>Entrenaments destacats</h3>
-      <p>{{ totalDestacats() }}</p>
-    </article>
+      <article class="targeta">
+        <h3>Durada mitjana</h3>
+        <p>{{ duradaMitjana() }} min</p>
+      </article>
 
-  </section>
+      <article class="targeta">
+        <h3>Entrenaments destacats</h3>
+        <p>{{ totalDestacats() }}</p>
+      </article>
+
+    </section>
+
+  } @placeholder {
+    <p>Estadístiques pendents de mostrar...</p>
+  } @loading {
+    <p role="status">Preparant estadístiques...</p>
+  }
 
 }

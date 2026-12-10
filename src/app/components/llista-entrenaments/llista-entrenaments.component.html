@@ -1,30 +1,36 @@
 
-
 <!-- Capçalera de la llista amb el nombre de resultats -->
 <div class="capcalera-llista">
   <h2>Llista d'entrenaments</h2>
 
-  <!-- Anunciem els resultats dels filtres als lectors de pantalla -->
   <p class="comptador" role="status" aria-live="polite">
     {{ entrenaments.length }} entrenaments trobats
   </p>
-
 </div>
-
 
 @if (entrenaments.length > 0) {
 
-  <!-- Mostrem les targetes si hi ha entrenaments -->
-  @for (entrenament of entrenaments; track entrenament.id) {
-    <app-targeta-entrenament
-      [entrenament]="entrenament"
-      (seleccionat)="seleccionarEntrenament($event)">
-    </app-targeta-entrenament>
-  }
+  <!-- Llista virtualitzada amb Angular CDK -->
+  <cdk-virtual-scroll-viewport
+    [itemSize]="260"
+    class="llista-virtual"
+    tabindex="0"
+    aria-label="Llista d'entrenaments">
+
+    <div class="element-virtual"
+      *cdkVirtualFor="let entrenament of entrenaments; trackBy: trackById">
+
+      <app-targeta-entrenament
+        [entrenament]="entrenament"
+        (seleccionat)="seleccionarEntrenament($event)">
+      </app-targeta-entrenament>
+
+    </div>
+
+  </cdk-virtual-scroll-viewport>
 
 } @else {
 
-  <!-- Mostrem un avís si no hi ha resultats -->
   <p>No s'han trobat entrenaments amb aquests filtres.</p>
 
 }
